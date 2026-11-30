@@ -35,6 +35,8 @@ tree-sitter = "latest"
 
 [dotfiles]
 "~/.agents/skills/unslop" = "skills/unslop"
+"~/.claude/skills/fleet" = "../fleet/skills/fleet"
+"~/.codex/skills/fleet" = "../fleet/skills/fleet"
 "~/.copilot/copilot-instructions.md" = "agent-instructions.md"
 "~/.claude/CLAUDE.md" = "agent-instructions.md"
 "~/.codex/AGENTS.md" = "agent-instructions.md"
