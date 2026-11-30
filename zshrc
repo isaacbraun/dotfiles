@@ -489,7 +489,7 @@ if [[ "$OSTYPE" == darwin* ]]; then
   esac
 fi
 
-# # Load keys into the persistent SSH agent used by T3. Prompts only if a key is missing.
+# Load keys into the persistent SSH agent used by T3. Prompts only if a key is missing.
 if [[ "$OSTYPE" == linux* ]]; then
   unalias ssh-unlock 2>/dev/null
 
@@ -505,5 +505,5 @@ if [[ "$OSTYPE" == linux* ]]; then
   }
 
   # Only prompt where someone can type.
-  [[ -o interactive && -t 0 ]] && ssh-unlock
+  [[ -o interactive && -t 0 ]] && \ssh-unlock
 fi
