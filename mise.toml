@@ -27,6 +27,7 @@ delta = "latest"
 gh = "latest"
 claude-code = "latest"
 codex = "latest"
+tree-sitter = "latest"
 # git-lfs = "latest"
 
 [bootstrap.repos]
