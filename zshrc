@@ -489,7 +489,21 @@ if [[ "$OSTYPE" == darwin* ]]; then
   esac
 fi
 
-# Unlock the persistent SSH agent used by T3 without changing the shell environment.
+# # Load keys into the persistent SSH agent used by T3. Prompts only if a key is missing.
 if [[ "$OSTYPE" == linux* ]]; then
-  alias ssh-unlock='SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket" ssh-add ~/.ssh/id_signing_ed25519'
+  unalias ssh-unlock 2>/dev/null
+
+  function ssh-unlock {
+    local sock="$XDG_RUNTIME_DIR/ssh-agent.socket" key
+    local -a missing
+    for key in ~/.ssh/id_ed25519 ~/.ssh/id_signing_ed25519; do
+      [[ -f $key ]] || continue
+      SSH_AUTH_SOCK=$sock ssh-add -T $key.pub &>/dev/null || missing+=($key)
+    done
+    (( $#missing )) || return 0
+    SSH_AUTH_SOCK=$sock ssh-add $missing
+  }
+
+  # Only prompt where someone can type.
+  [[ -o interactive && -t 0 ]] && ssh-unlock
 fi
