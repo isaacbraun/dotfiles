@@ -491,6 +491,7 @@ fi
 
 # Load keys into the persistent SSH agent used by T3. Prompts only if a key is missing.
 if [[ "$OSTYPE" == linux* ]]; then
+  export SSH_AUTH_SOCK="${SSH_AUTH_SOCK:-$XDG_RUNTIME_DIR/ssh-agent.socket}"
   unalias ssh-unlock 2>/dev/null
 
   function ssh-unlock {
