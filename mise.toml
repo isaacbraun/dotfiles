@@ -37,10 +37,6 @@ tree-sitter = "latest"
 "~/.config/nvim" = { url = "git@github.com:isaacbraun/nvim.git" }
 
 [dotfiles]
-"~/.agents/skills/unslop" = "skills/unslop"
-"~/.agents/skills/git-twig" = "skills/git-twig"
-"~/.claude/skills/git-twig" = "skills/git-twig"
-"~/.codex/skills/git-twig" = "skills/git-twig"
 "~/.claude/skills/fleet" = "../fleet/skills/fleet"
 "~/.codex/skills/fleet" = "../fleet/skills/fleet"
 "~/.copilot/copilot-instructions.md" = "agent-instructions.md"
@@ -71,7 +67,11 @@ tree-sitter = "latest"
 [tasks.link]
 description = "Apply dotfile symlinks"
 dir = "{{ cwd }}"
-run = "mise dotfiles apply --yes"
+run = ["mise dotfiles apply --yes", "mise run link-skills"]
+
+[tasks.link-skills]
+description = "Link local skills for Codex and Claude Code"
+run = 'python3 "$MISE_PROJECT_ROOT/scripts/link-skills.py"'
 
 [tasks.scripts]
 description = "Make scripts executable"
@@ -104,5 +104,6 @@ fi
 run = [
   "mise run scripts",
   "mise run skills",
+  "mise run link-skills",
   "mise run obsidian",
 ]
