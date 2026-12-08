@@ -71,7 +71,8 @@ run = ["mise dotfiles apply --yes", "mise run link-skills"]
 
 [tasks.link-skills]
 description = "Link local skills for Codex and Claude Code"
-run = 'python3 "$MISE_PROJECT_ROOT/scripts/link-skills.py"'
+dir = "{{ cwd }}"
+run = "python3 ./scripts/link-skills.py"
 
 [tasks.scripts]
 description = "Make scripts executable"
