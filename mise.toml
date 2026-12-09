@@ -37,8 +37,6 @@ tree-sitter = "latest"
 "~/.config/nvim" = { url = "git@github.com:isaacbraun/nvim.git" }
 
 [dotfiles]
-"~/.claude/skills/fleet" = "../fleet/skills/fleet"
-"~/.codex/skills/fleet" = "../fleet/skills/fleet"
 "~/.copilot/copilot-instructions.md" = "agent-instructions.md"
 "~/.claude/CLAUDE.md" = "agent-instructions.md"
 "~/.claude/settings.json" = "claude-settings.json"
@@ -70,7 +68,7 @@ dir = "{{ cwd }}"
 run = ["mise dotfiles apply --yes", "mise run link-skills"]
 
 [tasks.link-skills]
-description = "Link local skills for Codex and Claude Code"
+description = "Link dotfiles and optional Fleet skills for Codex and Claude Code"
 dir = "{{ cwd }}"
 run = "python3 ./scripts/link-skills.py"
 
